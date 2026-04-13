@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meesum Ali | Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0A1628;
+    --blue: #1B4F8A;
+    --teal: #0E9AA7;
+    --teal-light: #14C6D6;
+    --white: #FFFFFF;
+    --off: #F0F4F8;
+    --gray: #8898AA;
+    --card: #111E33;
+    --border: rgba(14,154,167,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--teal);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(14,154,167,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(27,79,138,0.2) 0%, transparent 70%);
+    bottom: 50px; left: -50px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(14,154,167,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--teal-light);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .dot { width: 7px; height: 7px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 span { color: var(--teal); }
+
+  .hero-sub {
+    margin-top: 1.2rem;
+    font-size: 1.05rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 520px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--navy);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(14,154,167,0.35); }
+
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+  .hero-stats {
+    margin-top: 3.5rem;
+    display: flex;
+    gap: 2.5rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--teal);
+  }
+
+  .stat-label { font-size: 0.8rem; color: var(--gray); margin-top: 0.2rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 5%; position: relative; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--teal);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-info { display: flex; flex-direction: column; gap: 1rem; }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.3s;
+  }
+  .info-card:hover { border-color: var(--teal); }
+
+  .info-icon {
+    width: 40px; height: 40px;
+    background: rgba(14,154,167,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .info-label { font-size: 0.75rem; color: var(--gray); }
+  .info-value { font-weight: 600; font-size: 0.9rem; margin-top: 0.2rem; }
+
+  /* ── SKILLS ── */
+  #skills { }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--teal);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+
+  .skill-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .skill-card:hover::before { transform: scaleY(1); }
+
+  .skill-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .skill-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .skill-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+
+  .skill-level {
+    margin-top: 1rem;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 800px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(14,154,167,0.08) 0%, transparent 70%);
+  }
+
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+
+  .exp-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; }
+  .exp-company { color: var(--teal); font-size: 0.9rem; margin-top: 0.3rem; }
+
+  .exp-badge {
+    background: rgba(14,154,167,0.15);
+    border: 1px solid var(--teal);
+    color: var(--teal-light);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .exp-list { list-style: none; margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .exp-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .exp-list li::before {
+    content: '→';
+    color: var(--teal);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: rgba(14,154,167,0.15);
+    line-height: 1;
+  }
+
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; }
+  .project-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.7; flex: 1; }
+
+  .project-tag {
+    display: inline-block;
+    background: rgba(27,79,138,0.3);
+    border: 1px solid rgba(27,79,138,0.5);
+    color: #7EB8F0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .edu-timeline { display: flex; flex-direction: column; gap: 1.5rem; max-width: 700px; }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.2rem;
+    align-items: center;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-color: var(--teal); }
+
+  .edu-icon {
+    width: 48px; height: 48px;
+    background: rgba(14,154,167,0.1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .edu-school { color: var(--teal); font-size: 0.85rem; margin-top: 0.25rem; }
+  .edu-date { color: var(--gray); font-size: 0.78rem; margin-top: 0.3rem; }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+  .cert-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+
+  .cert-platform {
+    font-size: 0.75rem;
+    color: var(--teal);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.8rem; }
+
+  .cert-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .badge-done { background: rgba(14,154,167,0.15); color: var(--teal-light); border: 1px solid rgba(14,154,167,0.3); }
+  .badge-progress { background: rgba(230,126,34,0.15); color: #F39C12; border: 1px solid rgba(230,126,34,0.3); }
+
+  /* ── CONTACT ── */
+  #contact { text-align: center; }
+
+  .contact-box {
+    max-width: 550px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+  }
+
+  .contact-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+  }
+
+  .contact-box p { color: var(--gray); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.7; }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.3s;
+  }
+  .contact-item:hover { border-color: var(--teal); background: rgba(14,154,167,0.05); }
+
+  .contact-icon { font-size: 1.2rem; }
+  .contact-label { font-size: 0.75rem; color: var(--gray); }
+  .contact-val { font-size: 0.9rem; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 5%;
+    border-top: 1px solid var(--border);
+    color: var(--gray);
+    font-size: 0.82rem;
+  }
+
+  footer span { color: var(--teal); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MA.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      Available for Internship & Part-Time
+    </div>
+    <h1>Meesum<br/><span>Ali</span></h1>
+    <p class="hero-sub">
+      Software Engineering Student at UBIT · Flutter Developer · Python Enthusiast.
+      Building mobile apps and exploring data science while leading teams in the real world.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#projects" class="btn-outline">View Projects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5th</div>
+        <div class="stat-label">Semester at UBIT</div>
+      </div>
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">Passionate about<br/>building things</h2>
+      <p>
+        I'm a 5th semester Software Engineering student at UBIT, University of Computer Science, Karachi.
+        I have a strong interest in mobile app development using Flutter and exploring data science with Python.
+      </p>
+      <p>
+        Alongside my studies, I work as a Team Lead in the Sales Department at Tradaewheel, where I've developed
+        strong leadership, communication, and time management skills.
+      </p>
+      <p>
+        I'm actively seeking internship or part-time opportunities where I can apply my technical knowledge
+        in real-world projects and grow as a developer.
+      </p>
+    </div>
+    <div class="about-info fade-up">
+      <div class="info-card">
+        <div class="info-icon">🎓</div>
+        <div>
+          <div class="info-label">University</div>
+          <div class="info-value">UBIT – University of Computer Science</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📚</div>
+        <div>
+          <div class="info-label">Degree</div>
+          <div class="info-value">BS Software Engineering · 5th Semester</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💼</div>
+        <div>
+          <div class="info-label">Current Role</div>
+          <div class="info-value">Team Lead – Sales · Tradaewheel</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-value">Karachi, Pakistan</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🌐</div>
+        <div>
+          <div class="info-label">Languages</div>
+          <div class="info-value">Urdu (Native) · English (Proficient)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-up">
+    <p class="section-label">What I Know</p>
+    <h2 class="section-title">Skills & Technologies</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Flutter Development</div>
+      <div class="skill-desc">Building cross-platform mobile applications using Flutter & Dart framework.</div>
+      <div class="skill-level"><div class="skill-fill" style="width:65%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-desc">Data analysis, scripting, and machine learning basics using Python and Pandas.</div>
+      <div class="skill-level"><div class="skill-fill" style="width:60%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-desc">Object-oriented programming, data structures, and GUI application development.</div>
+      <div class="skill-level"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🧩</div>
+      <div class="skill-name">OOP & DSA</div>
+      <div class="skill-desc">Strong understanding of object-oriented design principles and data structures.</div>
+      <div class="skill-level"><div class="skill-fill" style="width:72%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">👥</div>
+      <div class="skill-name">Team Leadership</div>
+      <div class="skill-desc">Leading teams, managing targets, and coordinating between clients and departments.</div>
+      <div class="skill-level"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">💬</div>
+      <div class="skill-name">Communication</div>
+      <div class="skill-desc">Strong verbal and written communication skills developed through professional work.</div>
+      <div class="skill-level"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-up">
+    <p class="section-label">Work History</p>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-card fade-up">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Team Lead – Sales Department</div>
+        <div class="exp-company">Tradaewheel · Karachi, Pakistan · Part-Time</div>
+      </div>
+      <div class="exp-badge">2023 – Present</div>
+    </div>
+    <ul class="exp-list">
+      <li>Leading the sales team and managing daily targets and performance tracking</li>
+      <li>Coordinating between clients and internal departments for smooth operations</li>
+      <li>Training new team members and monitoring their progress closely</li>
+      <li>Maintaining client relationships and ensuring customer satisfaction</li>
+      <li>Successfully balancing professional responsibilities alongside university studies</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-up">
+    <p class="section-label">What I've Built</p>
+    <h2 class="section-title">Academic Projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <div class="project-num">01</div>
+      <div class="project-title">Student Record Management System</div>
+      <div class="project-desc">
+        Built using Java with file handling and basic GUI as part of OOP coursework.
+        Manages student data with add, search, update, and delete functionalities.
+      </div>
+      <div><span class="project-tag">Java</span> <span class="project-tag">OOP</span> <span class="project-tag">File I/O</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">02</div>
+      <div class="project-title">Flutter To-Do App</div>
+      <div class="project-desc">
+        A cross-platform task management mobile application developed during self-learning phase using Flutter and Dart.
+      </div>
+      <div><span class="project-tag">Flutter</span> <span class="project-tag">Dart</span> <span class="project-tag">Mobile</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">03</div>
+      <div class="project-title">Data Analysis Mini Project</div>
+      <div class="project-desc">
+        Performed basic data cleaning and visualization on a public dataset using Python and Pandas, completed via Kaggle.
+      </div>
+      <div><span class="project-tag">Python</span> <span class="project-tag">Pandas</span> <span class="project-tag">Data Viz</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="fade-up">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-card fade-up">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">BS Software Engineering</div>
+        <div class="edu-school">UBIT – University of Computer Science, Karachi</div>
+        <div class="edu-date">Jan 2023 – Present · 5th Semester (In Progress)</div>
+      </div>
+    </div>
+    <div class="edu-card fade-up">
+      <div class="edu-icon">📘</div>
+      <div>
+        <div class="edu-degree">Intermediate (Pre-Engineering)</div>
+        <div class="edu-school">Islamia Government Science College, Karachi</div>
+        <div class="edu-date">Jan 2021 – Dec 2022</div>
+      </div>
+    </div>
+    <div class="edu-card fade-up">
+      <div class="edu-icon">🏫</div>
+      <div>
+        <div class="edu-degree">Matriculation</div>
+        <div class="edu-school">San Jose Grammar School, Karachi</div>
+        <div class="edu-date">Jan 2019 – Dec 2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="fade-up">
+    <p class="section-label">Courses & Certifications</p>
+    <h2 class="section-title">Certifications</h2>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card fade-up">
+      <div class="cert-platform">Kaggle</div>
+      <div class="cert-name">Python</div>
+      <span class="cert-badge badge-done">✓ Completed</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-platform">Kaggle</div>
+      <div class="cert-name">Intro to Machine Learning</div>
+      <span class="cert-badge badge-done">✓ Completed</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-platform">Udemy</div>
+      <div class="cert-name">Flutter & Dart – Full Guide</div>
+      <span class="cert-badge badge-progress">⏳ In Progress</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Get In Touch</h2>
+  </div>
+  <div class="contact-box fade-up">
+    <h3>Open to Opportunities 👋</h3>
+    <p>I'm actively looking for internship and part-time opportunities. Feel free to reach out!</p>
+    <div class="contact-items">
+      <a class="contact-item" href="mailto:meesumali12804@gmail.com">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">meesumali12804@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-item" href="tel:03140739602">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">03140739602</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">Karachi, Pakistan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & Built by <span>Meesum Ali</span> · BS Software Engineering · UBIT Karachi</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
